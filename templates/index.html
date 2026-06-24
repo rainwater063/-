@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电商商品价格对比 - PriceScraper</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🛒 电商商品价格对比工具</h1>
+            <p class="subtitle">一键对比京东、淘宝、拼多多商品价格，找到最划算的选择</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="keywordInput" placeholder="输入商品关键词，如：手机、笔记本、耳机..." value="手机">
+                <button id="searchBtn" onclick="doSearch()">
+                    <span class="btn-text">🔍 开始对比</span>
+                    <span class="btn-loading" style="display:none;">⏳ 采集中...</span>
+                </button>
+            </div>
+            <div class="platform-filter">
+                <span class="filter-label">选择平台：</span>
+                <label class="platform-tag">
+                    <input type="checkbox" value="jd" checked> 京东
+                </label>
+                <label class="platform-tag">
+                    <input type="checkbox" value="taobao" checked> 淘宝
+                </label>
+                <label class="platform-tag">
+                    <input type="checkbox" value="pdd" checked> 拼多多
+                </label>
+                <span class="page-size-label">每页数量：</span>
+                <select id="pageSize">
+                    <option value="10">10</option>
+                    <option value="20" selected>20</option>
+                    <option value="30">30</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="loading" class="loading-section" style="display:none;">
+            <div class="spinner"></div>
+            <p>正在从各大电商平台采集数据，请稍候...</p>
+        </div>
+
+        <div id="results" class="results-section" style="display:none;">
+            <div class="stats-cards">
+                <div class="stat-card cheapest">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <div class="stat-label">最低价</div>
+                        <div class="stat-value" id="statCheapest">¥0.00</div>
+                        <div class="stat-desc" id="statCheapestPlatform">-</div>
+                    </div>
+                </div>
+                <div class="stat-card best-value">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <div class="stat-label">性价比之王</div>
+                        <div class="stat-value" id="statBestValue">¥0.00</div>
+                        <div class="stat-desc" id="statBestValuePlatform">-</div>
+                    </div>
+                </div>
+                <div class="stat-card avg">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <div class="stat-label">平均价格</div>
+                        <div class="stat-value" id="statAvg">¥0.00</div>
+                        <div class="stat-desc" id="statTotal">共 0 件商品</div>
+                    </div>
+                </div>
+                <div class="stat-card rated">
+                    <div class="stat-icon">👍</div>
+                    <div class="stat-info">
+                        <div class="stat-label">最高评分</div>
+                        <div class="stat-value" id="statRated">0.00</div>
+                        <div class="stat-desc" id="statRatedPlatform">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-card">
+                    <h3>📊 各平台价格对比</h3>
+                    <canvas id="platformChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>📈 价格趋势（性价比推荐商品）</h3>
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <div class="product-section">
+                <div class="section-header">
+                    <h3>📦 商品列表（按价格排序）</h3>
+                    <div class="sort-controls">
+                        <span>排序：</span>
+                        <select id="sortSelect" onchange="sortProducts()">
+                            <option value="price">价格从低到高</option>
+                            <option value="price-desc">价格从高到低</option>
+                            <option value="sales">销量从高到低</option>
+                            <option value="rating">评分从高到低</option>
+                            <option value="value">性价比优先</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="productList" class="product-list"></div>
+            </div>
+        </div>
+
+        <div id="demo-hint" class="demo-hint">
+            <p>💡 提示：当前使用模拟数据进行演示，真实环境需配置各平台采集接口</p>
+        </div>
+
+        <footer class="footer">
+            <p>PriceScraper v1.0 - 电商商品价格自动化采集与对比工具</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
